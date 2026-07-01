@@ -64,4 +64,129 @@
   .feat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 22px;text-align:center}
   .feat .ic{width:56px;height:56px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-size:26px;background:var(--cream)}
   .feat h3{font-family:"Zen Maru Gothic";font-weight:700;font-size:18px;margin-bottom:6px}
-  .feat
+  .feat p{font-size:14px;color:var(--ink-2);line-height:1.8}
+  @media(min-width:620px){.feats{grid-template-columns:repeat(3,1fr)}}
+
+  /* signup */
+  .signup{background:linear-gradient(180deg,#fff5ec 0%,#ffe9dc 100%);border-radius:28px;padding:40px 26px;text-align:center;margin:20px 0}
+  .signup h2{font-family:"Zen Maru Gothic";font-weight:900;font-size:clamp(22px,6vw,30px);line-height:1.4;color:var(--ink)}
+  .signup .sub{margin-top:12px;color:var(--ink-2);font-size:15px}
+  .form{margin-top:22px;display:flex;flex-direction:column;gap:12px;max-width:360px;margin-left:auto;margin-right:auto}
+  .form input{font-family:inherit;font-size:16px;padding:15px 18px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);text-align:center}
+  .form input:focus{outline:none;border-color:var(--mint)}
+  .form button{font-family:"Zen Maru Gothic";font-weight:700;font-size:17px;color:#fff;background:var(--mint-deep);border:none;border-radius:14px;padding:15px;cursor:pointer;transition:transform .15s ease}
+  .form button:hover{transform:translateY(-2px)}
+  .form button:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
+  .note{margin-top:12px;font-size:12px;color:var(--ink-2)}
+  .thanks{display:none;font-family:"Zen Maru Gothic";font-weight:700;font-size:18px;color:var(--mint-deep);line-height:1.7;padding:10px 0}
+
+  footer{text-align:center;padding:44px 22px 54px;color:var(--ink-2)}
+  footer .fb{font-family:"Zen Maru Gothic";font-weight:700;color:var(--ink);font-size:16px}
+  footer .tag{display:inline-block;margin-top:10px;font-size:12px;letter-spacing:.1em;background:var(--mint);color:#fff;padding:4px 14px;border-radius:999px}
+  footer .cc{margin-top:18px;font-size:11px;color:var(--ink-2)}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span class="brand">風呂キャンキャンセル</span>
+  <span class="by">by Voltra</span>
+</header>
+
+<section class="hero">
+  <svg class="puff" viewBox="0 0 120 120" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#57c2a6">
+      <circle cx="46" cy="64" r="24"/><circle cx="70" cy="60" r="28"/>
+      <circle cx="60" cy="80" r="22"/><circle cx="84" cy="76" r="18"/><circle cx="38" cy="82" r="16"/>
+    </g>
+    <circle cx="62" cy="66" r="10" fill="#fffaf4" opacity="0.85"/>
+    <circle cx="80" cy="72" r="6" fill="#fffaf4" opacity="0.7"/>
+    <g fill="#fbc3a4"><path d="M30 30 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/></g>
+    <g fill="#c7bdec"><path d="M96 34 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/></g>
+    <g fill="#fbc3a4"><path d="M92 96 l1.6 4.5 4.5 1.6 -4.5 1.6 -1.6 4.5 -1.6 -4.5 -4.5 -1.6 4.5 -1.6z"/></g>
+  </svg>
+  <h1 class="reveal">風呂キャン、<br><span class="mint">キャンセル。</span></h1>
+  <p class="lead reveal">おふろに入る元気がない日も、<br>これ1本で、ちゃんとさっぱり。<br><b>水は、いらない。</b></p>
+  <a href="#signup" class="cta reveal">発売したら教えて</a>
+</section>
+
+<section class="empathy">
+  <div class="wrap">
+    <div class="kicker reveal">こんな日、<span class="em">ありませんか？</span></div>
+    <div class="feels">
+      <div class="feel reveal"><span class="dot">😮‍💨</span><p>がんばりすぎて、<b>湯船までが遠い</b>日。</p></div>
+      <div class="feel reveal"><span class="dot m">🌙</span><p>もう夜おそい。<b>今日はむり</b>って日。</p></div>
+      <div class="feel reveal"><span class="dot l">🛌</span><p>なんにもしたくない。<b>ただ休みたい</b>日。</p></div>
+    </div>
+    <p class="reassure reveal">それ、サボりじゃないよ。<br>がんばった証拠。</p>
+  </div>
+</section>
+
+<section class="what">
+  <div class="wrap">
+    <p class="big reveal">だから、水のいらない<br>ドライシャンプーをつくりました。</p>
+    <p class="reveal">シュッとして、なじませるだけ。おふろをスキップした日も、髪も気分もリセット。「今日はむり」を、なかったことに。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="feats">
+      <div class="feat reveal"><div class="ic">💧</div><h3>水いらず</h3><p>お湯もシャワーもなし。そのままシュッでOK。</p></div>
+      <div class="feat reveal"><div class="ic">⏱️</div><h3>秒でさっぱり</h3><p>ベタつきをおさえて、髪ふんわり。数秒で完了。</p></div>
+      <div class="feat reveal"><div class="ic">🌿</div><h3>やさしい香り</h3><p>きつくない、ほっとする香り。どこでも使える。</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="signup" id="signup">
+      <h2 class="reveal">発売したら、<br>いちばんに教えるね。</h2>
+      <p class="sub reveal">「ほしい！」と思ったら、ここに登録してね。</p>
+      <div class="form reveal" id="form">
+        <input type="email" id="email" placeholder="メールアドレス" autocomplete="email" aria-label="メールアドレス">
+        <button id="submit" type="button">ほしい！を伝える</button>
+      </div>
+      <p class="thanks" id="thanks">ありがとう！🌱<br>発売のとき、ぜったい知らせるね。</p>
+      <p class="note reveal">※メールは発売のお知らせだけに使います。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fb">風呂キャンキャンセル</div>
+  <div class="tag">近日発売</div>
+  <div class="cc">by Voltra ・ © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('submit');
+  var email=document.getElementById('email');
+  var form=document.getElementById('form');
+  var thanks=document.getElementById('thanks');
+  if(btn){
+    btn.addEventListener('click',function(){
+      var v=(email.value||'').trim();
+      if(!v||v.indexOf('@')<1){email.style.borderColor='#e8836f';email.focus();return;}
+      // ▼▼▼ ここに Firebase 保存コードを入れる（Maxが得意なやつ）▼▼▼
+      // 例: firebase.database().ref('furocan_waitlist').push({ email: v, at: Date.now() });
+      // ▲▲▲ つなげば「ほしい人」が本当に集まる ▲▲▲
+      form.style.display='none';
+      thanks.style.display='block';
+    });
+  }
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var els=document.querySelectorAll('.reveal');
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:0.12});
+  els.forEach(function(e){io.observe(e);});
+})();
+</script>
+</body>
+</html>

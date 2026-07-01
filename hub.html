@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voltra 社内ハブ（CONFIDENTIAL）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1f2733;--ink-2:#5c6675;--paper:#eef1f4;--card:#fff;--line:#e2e6ea;--accent:#1f8f73;--soft:#e9f5f0;--dawn:#c98a5e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Zen Kaku Gothic New",sans-serif;background:var(--paper);color:var(--ink);line-height:1.8}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+
+  #lock{position:fixed;inset:0;background:#1b222c;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+  #lock h2{font-family:"Shippori Mincho",serif;color:#fff;font-size:22px;letter-spacing:.08em;margin-bottom:6px}
+  #lock p{color:#9aa6b4;font-size:13px;margin-bottom:22px}
+  #lock input{font-size:16px;padding:13px 16px;border-radius:12px;border:2px solid #3a4553;background:#2a3340;color:#fff;text-align:center;width:min(260px,80vw)}
+  #lock input:focus{outline:none;border-color:var(--accent)}
+  #lock button{margin-top:12px;background:var(--accent);color:#fff;border:none;border-radius:12px;padding:13px 30px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+  #lock .err{color:#f0997f;font-size:13px;height:18px;margin-top:10px}
+  #lock .conf{margin-top:26px;color:#e2b07f;font-size:11px;letter-spacing:.22em;border:1px solid rgba(226,176,127,.4);border-radius:6px;padding:8px 14px}
+
+  header.bar{background:var(--card);border-bottom:1px solid var(--line)}
+  header .in{max-width:760px;margin:0 auto;padding:16px 18px;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-weight:700;letter-spacing:.12em}
+  .badge{font-size:10px;letter-spacing:.2em;color:#fff;background:var(--dawn);padding:4px 10px;border-radius:6px}
+
+  .hello{padding:30px 0 6px}
+  .hello h1{font-family:"Shippori Mincho",serif;font-size:24px;letter-spacing:.04em}
+  .hello .sub{color:var(--ink-2);font-size:14px;margin-top:4px}
+
+  section{padding:22px 0}
+  h2.sec{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700;margin-bottom:12px}
+
+  .greet{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;grid-template-columns:1fr;gap:20px}
+  @media(min-width:600px){.greet{grid-template-columns:1fr 200px;align-items:center}}
+  .greet .msg h3{font-family:"Shippori Mincho",serif;font-size:20px;margin-bottom:12px;letter-spacing:.04em}
+  .greet .msg p{font-size:14px;line-height:2}
+  .greet .msg .em{color:var(--accent);font-weight:700}
+  .greet .ph{text-align:center}
+  .mono{width:150px;height:150px;margin:0 auto;border-radius:22px;background:linear-gradient(150deg,#2b3446,#1f8f73);display:grid;place-items:center;box-shadow:0 10px 26px rgba(31,143,115,.22)}
+  .mono span{font-family:"Shippori Mincho",serif;color:#fff;font-size:64px;line-height:1;font-weight:700}
+  .greet .cap{margin-top:12px}
+  .greet .cap .en{font-size:11px;letter-spacing:.14em;color:var(--accent)}
+  .greet .cap .jp{font-weight:700;font-size:15px;margin-top:2px}
+
+  .cards{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:600px){.cards{grid-template-columns:1fr 1fr 1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .card .nm{font-weight:700;font-size:15px}
+  .card .st{display:inline-block;margin-top:8px;font-size:11px;padding:3px 10px;border-radius:999px}
+  .st.go{background:var(--soft);color:var(--accent)}
+  .st.dev{background:#fdf0e6;color:var(--dawn)}
+  .st.plan{background:#eef0f2;color:var(--ink-2)}
+
+  ul.todo{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  ul.todo li{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px;transition:background .15s}
+  ul.todo li:last-child{border-bottom:none}
+  ul.todo li:hover{background:#f8fafb}
+  ul.todo .box{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid #c4ccd4;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700}
+  ul.todo li.done .box{background:var(--accent);border-color:var(--accent)}
+  ul.todo li.done .tx{color:var(--ink-2);text-decoration:line-through}
+  ul.todo .num{color:var(--ink-2);font-size:12px;font-weight:700;width:16px}
+
+  .tasks{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:600px){.tasks{grid-template-columns:1fr 1fr}}
+  .task{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .task .tt{font-weight:700;font-size:14px}
+  .task .td{font-size:13px;color:var(--ink-2);margin-top:5px;line-height:1.75}
+  .task .role{margin-top:10px;display:inline-block;font-size:11px;padding:4px 12px;border-radius:999px;background:#eef0f2;color:var(--ink-2);cursor:pointer;user-select:none}
+  .task .role.on{background:var(--soft);color:var(--accent)}
+
+  .links{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:600px){.links{grid-template-columns:1fr 1fr 1fr}}
+  .lk{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--ink);transition:transform .15s,border-color .15s}
+  .lk:hover{transform:translateY(-2px);border-color:var(--accent)}
+  .lk .t{font-weight:700;font-size:14px}
+  .lk .d{font-size:12px;color:var(--ink-2);margin-top:4px}
+
+  .snap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .snap dl{display:grid;grid-template-columns:96px 1fr;gap:2px 12px}
+  .snap dt{color:var(--ink-2);font-size:13px;padding:5px 0;border-bottom:1px dashed var(--line)}
+  .snap dd{font-size:13px;padding:5px 0;border-bottom:1px dashed var(--line)}
+
+  footer{padding:34px 0 46px;text-align:center;color:var(--ink-2);font-size:12px}
+  .note{background:#fbfaf7;border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:12px;color:var(--ink-2);line-height:1.8;margin-top:8px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+
+<div id="lock">
+  <h2>Voltra 社内ハブ</h2>
+  <p>関係者専用 ・ パスコードを入力</p>
+  <input id="pass" type="password" placeholder="パスコード" autocomplete="off">
+  <div class="err" id="err"></div>
+  <button id="enter" type="button">入る</button>
+  <div class="conf">⚠ 社外秘 ・ CONFIDENTIAL ・ 関係者以外の閲覧を禁ず</div>
+</div>
+
+<div id="app" class="hidden">
+  <header class="bar">
+    <div class="in">
+      <span class="logo">Voltra</span>
+      <span class="badge">CONFIDENTIAL</span>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="hello">
+      <h1>ようこそ、Voltraチーム。</h1>
+      <div class="sub">合同会社Voltra ・ 社内ハブ（チームの司令室）</div>
+    </div>
+
+    <section>
+      <h2 class="sec">代表あいさつ</h2>
+      <div class="greet">
+        <div class="msg">
+          <h3>“ないなら、つくる”</h3>
+          <p>はじめまして、Voltra代表のMaxです。Voltra（ヴォルトラ）のページに来てくださり、大変うれしく思います。代表として、「エネルギーを持って、限界の先へ」という理念を掲げ、この会社を立ち上げられたことを心から誇りに思います。Voltraの第一の目的は、世界のどこかにある“まだ日本にないもの”を見つけ、つくり、必要としている人に届けること。そして一人ひとりの毎日を、ほんの少し軽く、前向きにすることです。まだ小さな会社ですが、<span class="em">“ないなら、つくる”をつらぬいて</span>、世界を少しずつ変えていく決意です。</p>
+        </div>
+        <div class="ph">
+          <div class="mono"><span>V</span></div>
+          <div class="cap">
+            <div class="en">CEO / FOUNDER</div>
+            <div class="jp">代表　Max</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec">事業（ブランド）</h2>
+      <div class="cards">
+        <div class="card"><div class="nm">風呂キャンキャンセル</div><span class="st dev">開発中</span></div>
+        <div class="card"><div class="nm">MaxGames</div><span class="st go">公開中</span></div>
+        <div class="card"><div class="nm">次のブランド</div><span class="st plan">準備中</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec">いまのロードマップ（タップでチェック）</h2>
+      <ul class="todo" id="todo">
+        <li><span class="num">1</span><span class="box">✓</span><span class="tx">風呂キャンキャンセルの商品サイトを公開する</span></li>
+        <li><span class="num">2</span><span class="box">✓</span><span class="tx">「ほしい人」を集める（登録・先行予約）</span></li>
+        <li><span class="num">3</span><span class="box">✓</span><span class="tx">集めた数字を、お父さん＆出資者に見せる</span></li>
+        <li><span class="num">4</span><span class="box">✓</span><span class="tx">OEMを2〜3社さがして見積もりを取る</span></li>
+        <li><span class="num">5</span><span class="box">✓</span><span class="tx">試作サンプルを作る</span></li>
+        <li><span class="num">6</span><span class="box">✓</span><span class="tx">100本で発売する</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="sec">今おねがいしたいこと（担当）</h2>
+      <div class="tasks" id="tasks">
+        <div class="task"><div class="tt">SNS運用</div><div class="td">InstagramとXで、風呂キャン界隈に向けて発信する。</div><span class="role">担当：募集中</span></div>
+        <div class="task"><div class="tt">OEMさがし</div><div class="td">化粧品OEMを2〜3社さがして、見積もりを頼む。</div><span class="role">担当：募集中</span></div>
+        <div class="task"><div class="tt">声かけ・リサーチ</div><div class="td">まわりに「これほしい？いくらなら買う？」を聞いて集める。</div><span class="role">担当：募集中</span></div>
+        <div class="task"><div class="tt">デザイン</div><div class="td">ラベル・ロゴ・SNS画像のアイデアを出す。</div><span class="role">担当：募集中</span></div>
+      </div>
+      <div class="note">※「担当：募集中」をタップすると「担当あり」に切り替わるよ（このセッション内）。</div>
+    </section>
+
+    <section>
+      <h2 class="sec">資料</h2>
+      <div class="links">
+        <a class="lk" href="voltra-product-brief.html"><div class="t">商品企画書</div><div class="d">OEMに渡す設計図</div></a>
+        <a class="lk" href="index.html"><div class="t">会社サイト</div><div class="d">Voltra（対外向け）</div></a>
+        <a class="lk" href="furocancel.html"><div class="t">商品サイト</div><div class="d">風呂キャンキャンセル</div></a>
+      </div>
+      <div class="note">※ リンクを動かすには、4つのHTMLを同じフォルダに置いてね（hub.html / index.html / furocancel.html / voltra-product-brief.html）。</div>
+    </section>
+
+    <section>
+      <h2 class="sec">商品スナップショット</h2>
+      <div class="snap">
+        <dl>
+          <dt>商品</dt><dd>風呂キャンキャンセル（ドライシャンプー ミスト）</dd>
+          <dt>香り</dt><dd>石鹸（第1弾）</dd>
+          <dt>容器</dt><dd>透明／半透明の汎用ミストボトル・白ラベル</dd>
+          <dt>サイズ</dt><dd>本サイズ100ml＋ミニ15〜25ml</dd>
+          <dt>初回</dt><dd>100本前後（目安 9〜15万円）</dd>
+          <dt>作り方</dt><dd>許可を持つ化粧品OEMに委託</dd>
+        </dl>
+      </div>
+    </section>
+
+    <footer>合同会社Voltra ・ 代表 Max ・ 社外秘</footer>
+  </div>
+</div>
+
+<script>
+(function(){
+  // ▼ パスコードはここで変えられる（チームに伝えるやつ）▼
+  var PASS = "2026";
+  var lock=document.getElementById('lock'),app=document.getElementById('app');
+  var pass=document.getElementById('pass'),err=document.getElementById('err');
+  function tryEnter(){
+    if(pass.value===PASS){lock.style.display='none';app.classList.remove('hidden');}
+    else{err.textContent='パスワードが違います死ね';pass.value='';pass.focus();}
+  }
+  document.getElementById('enter').addEventListener('click',tryEnter);
+  pass.addEventListener('keydown',function(e){if(e.key==='Enter')tryEnter();});
+
+  document.getElementById('todo').addEventListener('click',function(e){
+    var li=e.target.closest('li'); if(li)li.classList.toggle('done');
+  });
+  document.getElementById('tasks').addEventListener('click',function(e){
+    var r=e.target.closest('.role'); if(!r)return;
+    r.classList.toggle('on');
+    r.textContent = r.classList.contains('on') ? '担当：あり' : '担当：募集中';
+  });
+})();
+</script>
+</body>
+</html>
